@@ -6,6 +6,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -57,11 +59,9 @@ public class ClassFileInspectorService {
   }
 
   private String toHex(byte[] bytes, int offset, int length) {
-    StringBuilder value = new StringBuilder();
-    for (int index = offset; index < offset + length; index++) {
-      value.append("%02X".formatted(bytes[index]));
-    }
-    return value.toString();
+    return IntStream.range(offset, offset + length)
+        .mapToObj(index -> "%02X".formatted(bytes[index]))
+        .collect(Collectors.joining());
   }
 
   private static final class IsolatedLoader extends ClassLoader {

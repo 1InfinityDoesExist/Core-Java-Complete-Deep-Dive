@@ -6,7 +6,6 @@ import java.util.Set;
 import javax.annotation.processing.AbstractProcessor;
 import javax.annotation.processing.RoundEnvironment;
 import javax.lang.model.SourceVersion;
-import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
 import javax.tools.JavaFileObject;
 
@@ -24,9 +23,9 @@ public class GreetingProcessor extends AbstractProcessor {
   @Override
   public boolean process(
       Set<? extends TypeElement> annotations, RoundEnvironment roundEnvironment) {
-    for (Element element : roundEnvironment.getElementsAnnotatedWith(GenerateGreeting.class)) {
-      generate((TypeElement) element);
-    }
+    roundEnvironment
+        .getElementsAnnotatedWith(GenerateGreeting.class)
+        .forEach(element -> generate((TypeElement) element));
     return true;
   }
 
